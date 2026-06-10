@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ธัญญ์นัฐดา กุนอก — แคนดิเดต 
+ตำแหน่งปฏิบัติงานด้านคอมพิวเตอร์ </title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #0D2B55;
+    --blue:   #1565C0;
+    --sky:    #4FC3F7;
+    --pale:   #E3F2FD;
+    --cream:  #F7F9FC;
+    --white:  #FFFFFF;
+    --ink:    #1A2A3A;
+    --muted:  #5C7A99;
+    --divider:#B3D4F0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* ─── PAGE SHELL ─── */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--white);
+    box-shadow: 0 4px 40px rgba(13,43,85,.12);
+    overflow: hidden;
+  }
+
+  /* ─── HEADER BAND ─── */
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, #1976D2 100%);
+    padding: 0;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 200px;
+  }
+
+  .header-left {
+    background: rgba(255,255,255,.07);
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid rgba(255,255,255,.15);
+  }
+
+  .name-th {
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: .02em;
+    line-height: 1.3;
+  }
+
+  .name-en {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--sky);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin-top: 4px;
+    margin-bottom: 16px;
+  }
+
+  .title-pill {
+    display: inline-block;
+    background: var(--sky);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+  }
+
+  .contact-list {
+    list-style: none;
+    margin-top: 12px;
+  }
+  .contact-list li {
+    font-size: 12px;
+    color: rgba(255,255,255,.82);
+    padding: 2px 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .contact-list a { color: var(--sky); text-decoration: none; }
+  .contact-list .ic { font-size: 13px; }
+
+  /* ─── HEADER RIGHT: SUMMARY ─── */
+  .header-right {
+    padding: 32px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .header-eyebrow {
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--sky);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .header-summary {
+    font-size: 13.5px;
+    color: rgba(255,255,255,.9);
+    line-height: 1.75;
+  }
+
+  .highlight-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 18px;
+  }
+  .chip {
+    font-size: 11px;
+    border: 1px solid rgba(255,255,255,.3);
+    color: var(--white);
+    padding: 3px 10px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.1);
+  }
+
+  /* ─── BODY GRID ─── */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+  }
+
+  /* ─── LEFT SIDEBAR ─── */
+  .sidebar {
+    background: var(--pale);
+    padding: 28px 24px;
+    border-right: 1px solid var(--divider);
+  }
+
+  .sb-section { margin-bottom: 28px; }
+
+  .sb-label {
+    font-size: 9.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--blue);
+    border-bottom: 2px solid var(--sky);
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+  }
+
+  .skill-group { margin-bottom: 10px; }
+  .skill-group-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 5px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .stag {
+    font-size: 11px;
+    background: var(--white);
+    border: 1px solid var(--divider);
+    color: var(--ink);
+    padding: 2px 9px;
+    border-radius: 10px;
+  }
+
+  /* cert items */
+  .cert-item {
+    margin-bottom: 10px;
+    padding: 9px 11px;
+    background: var(--white);
+    border-left: 3px solid var(--sky);
+    border-radius: 0 6px 6px 0;
+  }
+  .cert-title { font-size: 12px; font-weight: 600; color: var(--navy); }
+  .cert-sub   { font-size: 11px; color: var(--muted); }
+  .cert-score { font-size: 11px; color: var(--blue); font-weight: 600; }
+
+  /* edu */
+  .edu-block {
+    padding: 10px 12px;
+    background: var(--white);
+    border-radius: 8px;
+    border-top: 3px solid var(--blue);
+  }
+  .edu-degree { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .edu-major  { font-size: 12px; color: var(--blue); }
+  .edu-uni    { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  /* award */
+  .award-item {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+  .award-icon { font-size: 18px; line-height: 1.4; }
+  .award-text { font-size: 12px; color: var(--ink); line-height: 1.55; }
+  .award-text strong { color: var(--navy); }
+
+  /* ─── MAIN CONTENT ─── */
+  .main {
+    padding: 28px 32px;
+  }
+
+  .section { margin-bottom: 28px; }
+
+  .section-title {
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(to right, var(--sky), transparent);
+    border-radius: 2px;
+  }
+
+  /* ─── JD MATCH PANEL ─── */
+  .jd-match {
+    background: linear-gradient(135deg, var(--pale), #ddeeff);
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .jd-match-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .jd-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .jd-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .jd-dot {
+    width: 7px; height: 7px;
+    background: var(--sky);
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  /* ─── EXP CARDS ─── */
+  .exp-card {
+    position: relative;
+    padding: 16px 18px 16px 22px;
+    border-left: 3px solid var(--blue);
+    background: var(--cream);
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 14px;
+  }
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    left: -7px; top: 20px;
+    width: 11px; height: 11px;
+    background: var(--sky);
+    border: 2px solid var(--blue);
+    border-radius: 50%;
+  }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .exp-role {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .exp-org {
+    font-size: 12.5px;
+    color: var(--blue);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .exp-period {
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--pale);
+    padding: 2px 9px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+
+  .exp-bullets { list-style: none; padding: 0; }
+  .exp-bullets li {
+    font-size: 12.5px;
+    padding: 3px 0 3px 16px;
+    position: relative;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--sky);
+    font-size: 11px;
+    top: 4px;
+  }
+
+  .tag-inline {
+    display: inline-block;
+    font-size: 10px;
+    background: var(--pale);
+    color: var(--blue);
+    border: 1px solid var(--divider);
+    padding: 1px 7px;
+    border-radius: 8px;
+    margin-left: 4px;
+    vertical-align: middle;
+    font-weight: 600;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--navy);
+    color: rgba(255,255,255,.6);
+    font-size: 11px;
+    text-align: center;
+    padding: 14px 24px;
+    letter-spacing: .04em;
+  }
+  .footer a { color: var(--sky); }
+
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; max-width: 100%; }
+  }
+
+  @media (max-width: 660px) {
+    .header, .body-grid { grid-template-columns: 1fr; }
+    .header-left { border-right: none; border-bottom: 1px solid rgba(255,255,255,.15); }
+    .jd-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══════════ HEADER ══════════ -->
+  <header class="header">
+    <div class="header-left">
+      <div class="name-th">ธัญญ์นัฐดา กุนอก</div>
+      <div class="name-en">Thannatda Kunok</div>
+      <span class="title-pill"> แคนดิเดต 
+ตำแหน่งปฏิบัติงานด้านคอมพิวเตอร์ </span>
+      <ul class="contact-list">
+        <li><span class="ic">📧</span><a href="mailto:tndsomeone@gmail.com">tndsomeone@gmail.com</a></li>
+        <li><span class="ic">📞</span><a href="tel:0623293987">062-329-3987</a></li>
+        <li><span class="ic">🌐</span><a href="https://drive.google.com/drive/folders/1S8Vuh0NP2m_roidQ_GlRxA4qxHwIl6ex" target="_blank">Portfolio / Projects</a></li>
+      </ul>
+    </div>
+    <div class="header-right">
+      <div class="header-eyebrow">สมัครตำแหน่ง · กรมทรัพยากรน้ำบาดาล</div>
+      <p class="header-summary">
+        นักวิชาการคอมพิวเตอร์ ประสบการณ์ <strong style="color:#fff">12+ ปี</strong> ในหน่วยงานภาครัฐและมหาวิทยาลัย
+        เชี่ยวชาญด้านระบบฐานข้อมูล ระบบสารสนเทศ เว็บไซต์หน่วยงาน และการสนับสนุนเทคโนโลยีสารสนเทศ
+        ผ่านประสบการณ์ตรงด้านการบริหารโครงการ IT ตาม SDLC การพัฒนาระบบ และการจัดทำคู่มือผู้ใช้
+        พร้อมปฏิบัติงานทั้งภายในและภายนอกหน่วยงาน
+      </p>
+      <div class="highlight-chips">
+        <span class="chip">ระบบฐานข้อมูล</span>
+        <span class="chip">เว็บไซต์หน่วยงาน</span>
+        <span class="chip">Project Management</span>
+        <span class="chip">คู่มือระบบ / ผู้ใช้</span>
+        <span class="chip">ราชการ / มหาวิทยาลัย</span>
+        <span class="chip">Digital Signature &amp; PDPA</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════ BODY ══════════ -->
+  <div class="body-grid">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+
+      <div class="sb-section">
+        <div class="sb-label">การศึกษา</div>
+        <div class="edu-block">
+          <div class="edu-degree">วท.บ.</div>
+          <div class="edu-major">เทคโนโลยีสารสนเทศ</div>
+          <div class="edu-uni">มหาวิทยาลัยนอร์ทกรุงเทพ</div>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-label">ทักษะ</div>
+
+        <div class="skill-group">
+          <div class="skill-group-name">ระบบ &amp; ฐานข้อมูล</div>
+          <div class="skill-tags">
+            <span class="stag">PostgreSQL</span>
+            <span class="stag">DBeaver</span>
+            <span class="stag">System Analysis</span>
+            <span class="stag">SDLC</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-name">เว็บไซต์ &amp; UI</div>
+          <div class="skill-tags">
+            <span class="stag">Web Design</span>
+            <span class="stag">Figma</span>
+            <span class="stag">Dreamweaver</span>
+            <span class="stag">CMS / LMS</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-name">ความมั่นคงปลอดภัย</div>
+          <div class="skill-tags">
+            <span class="stag">Digital Signature</span>
+            <span class="stag">CA</span>
+            <span class="stag">PDPA</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-name">บริหารโครงการ</div>
+          <div class="skill-tags">
+            <span class="stag">Agile/Scrum</span>
+            <span class="stag">Jira</span>
+            <span class="stag">Notion</span>
+            <span class="stag">Stakeholder Mgmt</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-name">AI &amp; เครื่องมือ</div>
+          <div class="skill-tags">
+            <span class="stag">Azure CV API</span>
+            <span class="stag">LLM / Prompt Eng.</span>
+            <span class="stag">Microsoft 365</span>
+            <span class="stag">Google Workspace</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-label">ใบรับรอง</div>
+        <div class="cert-item">
+          <div class="cert-title">Build a Computer Vision App</div>
+          <div class="cert-sub">Microsoft / Coursera · ธ.ค. 2567</div>
+          <div class="cert-score">99.23%</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-title">Prompt Engineering &amp; Agentic AI</div>
+          <div class="cert-sub">AIS Academy × BOI STEM · 2569 🔄</div>
+          <div class="cert-score">In Progress</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-title">TU-GET (English)</div>
+          <div class="cert-sub">ก.พ. 2568</div>
+          <div class="cert-score">Overall 450</div>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-label">รางวัล</div>
+        <div class="award-item">
+          <span class="award-icon">🏅</span>
+          <span class="award-text"><strong>บุคลากรดีเด่น ปี 2563</strong><br>มหาวิทยาลัยเกษตรศาสตร์<br>บริหารทีมช่วงวิกฤต COVID-19</span>
+        </div>
+        <div class="award-item">
+          <span class="award-icon">🥇</span>
+          <span class="award-text"><strong>ชนะเลิศ KUKM Innovation ปี 2563</strong><br>เผยแพร่ที่ KU Knowledge Repository</span>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main class="main">
+
+      <!-- JD MATCH -->
+      <div class="jd-match">
+        <div class="jd-match-title">💧 ความสอดคล้องกับ JD กรมทรัพยากรน้ำบาดาล</div>
+        <div class="jd-grid">
+          <div class="jd-row"><div class="jd-dot"></div><span>ระบบฐานข้อมูลน้ำบาดาล → PostgreSQL + SA ที่มหาวิทยาลัยเกษตรศาสตร์</span></div>
+          <div class="jd-row"><div class="jd-dot"></div><span>รวบรวม-วิเคราะห์ข้อมูลก่อนนำเข้า → กรรมการตรวจรับระบบสารสนเทศ KU-iSEA</span></div>
+          <div class="jd-row"><div class="jd-dot"></div><span>จัดทำเว็บไซต์หน่วยงาน → พัฒนาเว็บ ม.เกษตรฯ &amp; การเคหะแห่งชาติ</span></div>
+          <div class="jd-row"><div class="jd-dot"></div><span>คู่มือระบบ &amp; คู่มือผู้ใช้ → PM โครงการ KU-DD, KULearn, KU-LAM, KURU App</span></div>
+          <div class="jd-row"><div class="jd-dot"></div><span>อบรม IT แก่หน่วยงานภาครัฐ → อบรม Digital Signature แก่ 10 มหาวิทยาลัย (DGA)</span></div>
+          <div class="jd-row"><div class="jd-dot"></div><span>ประสานงานภายใน-ภายนอก → ประสานงานหลายฝ่ายตลอด 9 ปี 7 เดือน</span></div>
+        </div>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="section">
+        <div class="section-title">ประสบการณ์การทำงาน</div>
+
+        <!-- KU -->
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">นักวิชาการคอมพิวเตอร์</div>
+              <div class="exp-org">มหาวิทยาลัยเกษตรศาสตร์ บางเขน</div>
+            </div>
+            <span class="exp-period">พ.ค. 2557 – พ.ย. 2566 · 9 ปี 7 เดือน</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>บริหารและพัฒนาระบบฐานข้อมูลและระบบสารสนเทศ รองรับผู้ใช้งานระดับมหาวิทยาลัย <span class="tag-inline">ฐานข้อมูล</span></li>
+            <li>PM โครงการ KU-DD (ระบบขอเอกสารออนไลน์), KULearn, KU-LAM, KURU App — วิเคราะห์ Requirement, ออกแบบระบบ, Launch และ Maintenance ตาม SDLC <span class="tag-inline">SDLC</span></li>
+            <li>พัฒนาและดูแลเว็บไซต์ฝ่ายบริการการศึกษา และสำนักทะเบียนและประมวลผล <span class="tag-inline">เว็บไซต์</span></li>
+            <li>จัดทำคู่มือระบบและคู่มือผู้ใช้งาน เพื่ออำนวยความสะดวกแก่เจ้าหน้าที่และนิสิต <span class="tag-inline">คู่มือ</span></li>
+            <li>1 ใน 5 ทีมวิทยากรอบรม Digital Signature &amp; Certificate Authority ให้ความรู้แก่ 10 มหาวิทยาลัย ร่วมกับ DGA <span class="tag-inline">อบรม IT</span></li>
+            <li>กรรมการตรวจรับระบบสารสนเทศ (KU-iSEA) และอุปกรณ์ IT — ตรวจสอบความถูกต้องก่อนการใช้งานจริง <span class="tag-inline">ตรวจรับระบบ</span></li>
+            <li>พัฒนาระบบ Face Recognition ตรวจหน้าบัณฑิต ในพระราชพิธีประทานปริญญาบัตร และ KU Openhouse</li>
+            <li>ประสานงานหลายฝ่ายทั้งภายใน-ภายนอกมหาวิทยาลัย ผ่านการดำเนินโครงการ IT หลากหลายโครงการ <span class="tag-inline">ประสานงาน</span></li>
+          </ul>
+        </div>
+
+        <!-- NHA -->
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">เจ้าหน้าที่ดูแลระบบคอมพิวเตอร์และสื่อ</div>
+              <div class="exp-org">การเคหะแห่งชาติ</div>
+            </div>
+            <span class="exp-period">มี.ค. 2554 – พ.ค. 2557 · 3 ปี</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>ดูแลข้อมูลและระบบสารสนเทศฝ่ายวิชาการ รวบรวมและตรวจสอบความถูกต้องก่อนนำเข้าระบบ <span class="tag-inline">ฐานข้อมูล</span></li>
+            <li>แก้ปัญหาระบบคอมพิวเตอร์ภายในสำนักงาน — ให้คำแนะนำด้าน IT แก่บุคลากรหน่วยงานภาครัฐ <span class="tag-inline">IT Support</span></li>
+            <li>ออกแบบสื่อประชาสัมพันธ์และ Artwork ทั้งหมดของหน่วยงาน <span class="tag-inline">เว็บไซต์/สื่อ</span></li>
+          </ul>
+        </div>
+
+        <!-- Thailand Post -->
+        <div class="exp-card" style="border-left-color: var(--divider);">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">เจ้าหน้าที่ลูกค้าสัมพันธ์</div>
+              <div class="exp-org">บริษัท ไปรษณีย์ไทย จำกัด</div>
+            </div>
+            <span class="exp-period">2552 – 2554 · 2 ปี</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>ให้บริการข้อมูล รับเรื่องร้องเรียน และตรวจสอบสถานะพัสดุ — พัฒนาทักษะการสื่อสารและแก้ปัญหาเฉพาะหน้า</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- KEY COMPETENCIES -->
+      <div class="section">
+        <div class="section-title">สมรรถนะหลักที่สอดคล้อง JD</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+
+          <div style="background:var(--pale);border-radius:8px;padding:13px 15px;border-top:3px solid var(--blue);">
+            <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;">🗄️ ระบบฐานข้อมูล</div>
+            <div style="font-size:12px;color:var(--ink);line-height:1.6;">ออกแบบโครงสร้างฐานข้อมูล, ใช้ PostgreSQL &amp; DBeaver, ตรวจสอบความถูกต้องของข้อมูลก่อน import, วิเคราะห์ระบบ (SA) ในระดับมหาวิทยาลัย</div>
+          </div>
+
+          <div style="background:var(--pale);border-radius:8px;padding:13px 15px;border-top:3px solid var(--blue);">
+            <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;">🌐 เว็บไซต์หน่วยงาน</div>
+            <div style="font-size:12px;color:var(--ink);line-height:1.6;">พัฒนา-ดูแลเว็บไซต์หน่วยงานภาครัฐ, ออกแบบ UX/UI, ใช้ CMS, บริหาร Content และ SEO สำหรับเว็บราชการ</div>
+          </div>
+
+          <div style="background:var(--pale);border-radius:8px;padding:13px 15px;border-top:3px solid var(--sky);">
+            <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;">📋 คู่มือ &amp; เอกสาร</div>
+            <div style="font-size:12px;color:var(--ink);line-height:1.6;">จัดทำคู่มือระบบและคู่มือผู้ใช้สำหรับระบบสารสนเทศหลายโครงการ เพื่อให้ผู้ใช้สามารถใช้งานได้ด้วยตนเอง</div>
+          </div>
+
+          <div style="background:var(--pale);border-radius:8px;padding:13px 15px;border-top:3px solid var(--sky);">
+            <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;">🤝 ประสานงาน &amp; อบรม</div>
+            <div style="font-size:12px;color:var(--ink);line-height:1.6;">ประสานงานทั้งภายใน-ภายนอกหน่วยงาน, อบรม IT แก่บุคลากรภาครัฐ 10 สถาบัน, ให้คำแนะนำเทคโนโลยีสารสนเทศ</div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    ธัญญ์นัฐดา กุนอก · CV 2026 · แคนดิเดต 
+ตำแหน่งปฏิบัติงานด้านคอมพิวเตอร์ -  กรมทรัพยากรน้ำบาดาล &nbsp;|&nbsp;
+    <a href="https://drive.google.com/drive/folders/1S8Vuh0NP2m_roidQ_GlRxA4qxHwIl6ex" target="_blank">Portfolio</a>
+  </footer>
+
+</div>
+</body>
+</html>
